@@ -7,7 +7,7 @@ import {salvar,excluir,obter,listar,obterLead,salvarLead,excluirLead,criarLead} 
 import {NOMES} from '@/lib/funil';
 import {FIELDS,NUM,num,slug} from '@/lib/util';
 import {parseXml} from '@/lib/xml';
-const RES=['novo','importar','login'];
+const RES=['novo','importar','login','leads','analises','blog','artes','arte'];
 async function novoId(nome){
   const L=(await listar(true)).map(x=>x.id);let s=slug(nome)||'imovel';
   if(RES.includes(s)||L.includes(s))s+='-'+Date.now().toString(36);return s;
