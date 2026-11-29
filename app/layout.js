@@ -19,7 +19,7 @@ export default function Layout({children}){
     <footer><div className="in">
       <p>{NOME} · CRECI {CRECI} · WhatsApp {FONE}</p>
       <p>{REDES.map(([n,u])=><a key={n} href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}</p>
-      <p><Link href="/quero-vender">Quero vender meu imóvel</Link><Link href="/quem-somos">Quem somos</Link><Link href="/fale-conosco">Fale conosco</Link><Link href="/politica-de-privacidade">Política de privacidade</Link><Link href="/cookies">Cookies</Link></p>
+      <p><Link href="/blog">Blog</Link><Link href="/quero-vender">Quero vender meu imóvel</Link><Link href="/quem-somos">Quem somos</Link><Link href="/fale-conosco">Fale conosco</Link><Link href="/politica-de-privacidade">Política de privacidade</Link><Link href="/cookies">Cookies</Link></p>
       <p style={{opacity:.8}}>Valores e condições sujeitos a confirmação. Imagens ilustrativas.</p>
     </div></footer>
     <a className="btn fab" data-ev="whatsapp" href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
