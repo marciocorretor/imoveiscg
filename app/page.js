@@ -19,5 +19,6 @@ export default async function Home({searchParams}){
           <div className="b"><h3>{i.nome}</h3><div className="price">{R(i.valor)}{i.fin==='Aluguel'?'/mês':''}</div><div className="mut">{i.local}</div>
           <ul className="facts">{i.util>0&&<li>{i.util} m²</li>}{i.quartos>0&&<li>{i.quartos} quartos</li>}{i.suites>0&&<li>{i.suites} suítes</li>}{i.vagas>0&&<li>{i.vagas} vagas</li>}</ul></div>
         </Link>)):<p className="mut">Nenhum imóvel nessa busca. Fale comigo e eu procuro opções para você.</p>}</div>
-    </div></>);
+    </div>
+    <section className="cta"><div className="in"><h2>Quer vender seu imóvel?</h2><p>Deixe seus dados e eu entro em contato para avaliar e divulgar o seu imóvel.</p><a className="btn" href="/quero-vender">Quero vender meu imóvel</a></div></section></>);
 }

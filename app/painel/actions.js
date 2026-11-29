@@ -3,7 +3,8 @@ import {put} from '@vercel/blob';
 import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 import {cookies} from 'next/headers';
-import {salvar,excluir,obter,listar} from '@/lib/db';
+import {salvar,excluir,obter,listar,obterLead,salvarLead,excluirLead,criarLead} from '@/lib/db';
+import {NOMES} from '@/lib/funil';
 import {FIELDS,NUM,num,slug} from '@/lib/util';
 import {parseXml} from '@/lib/xml';
 const RES=['novo','importar','login'];
@@ -42,3 +43,19 @@ export async function importarXml(f){
   fim();
 }
 export async function sair(){(await cookies()).delete({name:'adm',path:'/painel'});redirect('/painel/login')}
+
+export async function mudarLead(f){
+  const l=await obterLead(String(f.get('id')));if(!l)redirect('/painel/leads');
+  const et=String(f.get('etapa'));
+  if(et!==l.etapa&&NOMES[et]){l.etapa=et;l.historico=[...(l.historico||[]),{etapa:et,em:new Date().toISOString()}]}
+  l.notas=String(f.get('notas')||'').slice(0,2000);
+  await salvarLead(l);revalidatePath('/painel/leads');redirect('/painel/leads');
+}
+export async function excluirContato(f){await excluirLead(String(f.get('id')));revalidatePath('/painel/leads');redirect('/painel/leads')}
+export async function novoContato(f){
+  const nome=String(f.get('nome')||'').trim().slice(0,100);if(!nome)redirect('/painel/leads');
+  const im=f.get('imovelId')?await obter(String(f.get('imovelId'))):null;const agora=new Date().toISOString();
+  await criarLead({id:crypto.randomUUID(),criado:agora,nome,telefone:String(f.get('telefone')||'').trim().slice(0,30),email:'',mensagem:'',origem:'manual',canal:String(f.get('canal')||'').slice(0,30),
+    imovelId:im?im.id:'',imovelNome:im?im.nome:'',tipo:'',local:'',valor:'',etapa:'novo',notas:String(f.get('notas')||'').slice(0,2000),historico:[{etapa:'novo',em:agora}],consent:false});
+  revalidatePath('/painel/leads');redirect('/painel/leads');
+}
