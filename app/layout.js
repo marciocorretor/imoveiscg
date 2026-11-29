@@ -14,7 +14,12 @@ export default function Layout({children}){
     <body>
     <div className="top"><div className="in"><Link href="/" style={{display:'flex',alignItems:'center',gap:10}}><Logo/><b>{NOME}</b></Link><span>Corretor de imóveis · CRECI {CRECI} · Campo Grande - MS</span></div></div>
     {children}
-    <footer><div className="in"><p>{NOME} · CRECI {CRECI} · WhatsApp {FONE}</p><p>{REDES.map(([n,u])=><a key={n} href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}</p><p style={{opacity:.8}}>Valores e condições sujeitos a confirmação. Imagens ilustrativas.</p></div></footer>
+    <footer><div className="in">
+      <p>{NOME} · CRECI {CRECI} · WhatsApp {FONE}</p>
+      <p>{REDES.map(([n,u])=><a key={n} href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}</p>
+      <p><Link href="/quem-somos">Quem somos</Link><Link href="/fale-conosco">Fale conosco</Link><Link href="/politica-de-privacidade">Política de privacidade</Link><Link href="/cookies">Cookies</Link></p>
+      <p style={{opacity:.8}}>Valores e condições sujeitos a confirmação. Imagens ilustrativas.</p>
+    </div></footer>
     <a className="btn fab" href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
   </body></html>);
 }
