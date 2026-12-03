@@ -1,7 +1,8 @@
 import {listar,listarPosts} from '@/lib/db';
+import {SITE} from '@/lib/config';
 export const dynamic='force-dynamic';
 export default async function sitemap(){
-  const base=process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:'http://localhost:3000';
+  const base=SITE;
   let L=[],P=[];try{L=await listar();P=await listarPosts()}catch(e){}
   const now=new Date();
   return[{url:base,lastModified:now},

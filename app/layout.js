@@ -2,8 +2,8 @@ import './globals.css';
 import Link from 'next/link';
 import Logo from '@/components/Logo';
 import Track from '@/components/Track';
-import {NOME,CRECI,FONE,REDES,WA} from '@/lib/config';
-const base=process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:'http://localhost:3000';
+import {NOME,CRECI,FONE,REDES,WA,SITE} from '@/lib/config';
+const base=SITE;
 export const metadata={metadataBase:new URL(base),title:`${NOME} · Corretor de Imóveis em Campo Grande`,description:`Imóveis selecionados em Campo Grande - MS com ${NOME}, CRECI ${CRECI}.`};
 export default function Layout({children}){
   return(<html lang="pt-BR" style={{'--f-head':"'Bricolage Grotesque'",'--f-body':"'Instrument Sans'"}}>
