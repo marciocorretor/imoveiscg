@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {listar,listarPosts} from '@/lib/db';
-import {R,TIPOS} from '@/lib/util';
+import {TIPOS,precoTxt} from '@/lib/util';
 export const dynamic='force-dynamic';
 export default async function Home({searchParams}){
   const q=await searchParams;const tipo=q.tipo||'',max=+q.max||0;
@@ -17,7 +17,7 @@ export default async function Home({searchParams}){
       <div className="list">{L.length?L.map(i=>(
         <Link key={i.id} className="card" href={`/imovel/${i.id}`}>
           {i.fotos[0]&&<img src={i.fotos[0]} alt={i.nome}/>}
-          <div className="b"><h3>{i.nome}</h3><div className="price">{R(i.valor)}{i.fin==='Aluguel'?'/mês':''}</div><div className="mut">{i.local}</div>
+          <div className="b"><h3>{i.nome}</h3><div className="price">{precoTxt(i)}</div><div className="mut">{i.local}</div>
           <ul className="facts">{i.util>0&&<li>{i.util} m²</li>}{i.quartos>0&&<li>{i.quartos} quartos</li>}{i.suites>0&&<li>{i.suites} suítes</li>}{i.vagas>0&&<li>{i.vagas} vagas</li>}</ul></div>
         </Link>)):<p className="mut">Nenhum imóvel nessa busca. Fale comigo e eu procuro opções para você.</p>}</div>
     </div>
