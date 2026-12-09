@@ -12,7 +12,7 @@ export const dynamic='force-dynamic';
 const limpa=s=>String(s).replace(/[#*_]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
 const semTitulo=(t,i)=>{const L=String(t||'').split('\n');const k=L.findIndex(x=>x.trim());if(k>=0&&/^#{1,3}\s/.test(L[k].trim())&&[limpa(i.titulo),limpa(i.nome)].includes(limpa(L[k])))L.splice(k,1);return L.join('\n')};
 const curto=i=>[i.local,i.util?i.util+' m²':'',i.suites?i.suites+' suítes':'',i.vagas?i.vagas+' vagas':''].filter(Boolean).join(' · ');
-const CSS='.gmain>img{height:auto!important;aspect-ratio:3/2}.gthumbs img{width:84px;height:60px}.desc p{margin:0 0 14px}.desc h2{font-size:22px;margin:24px 0 8px}.desc h3{font-size:19px;margin:18px 0 6px}.desc ul,.desc ol{padding-left:22px;margin:0 0 14px}.desc li{margin:4px 0}.desc a{text-decoration:underline}';
+const CSS='.gmain>img{height:auto!important;aspect-ratio:3/2}.det{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.det>div,.det>aside{min-width:0}@media(max-width:800px){.det{grid-template-columns:minmax(0,1fr)}}.gmain,.gthumbs,.gmain>img{max-width:100%}.gthumbs{overflow-x:auto}.det h1,.desc,.dif{overflow-wrap:anywhere}.gthumbs img{width:84px;height:60px}.desc p{margin:0 0 14px}.desc h2{font-size:22px;margin:24px 0 8px}.desc h3{font-size:19px;margin:18px 0 6px}.desc ul,.desc ol{padding-left:22px;margin:0 0 14px}.desc li{margin:4px 0}.desc a{text-decoration:underline}';
 export async function generateMetadata({params}){
   const {id}=await params;const i=await obter(id);if(!i||i.ativo===false)return{};
   const base=await siteUrl(),url=`${base}/imovel/${i.id}`,titulo=`${i.nome} · ${precoTxt(i)}`;
